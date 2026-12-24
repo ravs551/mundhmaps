@@ -23,13 +23,15 @@ MapLibre works in a background worker, which the kit loads from unpkg. To serve 
 cp node_modules/maplibre-gl/dist/maplibre-gl-worker.mjs public/
 ```
 
-Then set it before the first map shows, and drop unpkg from the policy:
+Then set it before the first map shows. In the policy, drop unpkg and use `worker-src 'self' blob:`.
 
 ```tsx
-import { setWorkerUrl } from "maplibre-gl";
+import { setMapWorker } from "@/components/ui/map";
 
-setWorkerUrl("/maplibre-gl-worker.mjs");
+setMapWorker("/maplibre-gl-worker.mjs");
 ```
+
+Copy the file again whenever you update `maplibre-gl`: the two versions have to match.
 
 ## Speed
 

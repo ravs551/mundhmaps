@@ -1,6 +1,7 @@
 export { MapView, useMapView } from "./map-view";
 export type { Camera, MapInstance, MapViewProps } from "./map-view";
 export type { BasemapName, Scheme } from "./basemap";
+export { setMapWorker } from "./engine";
 export type { LngLat } from "./engine";
 
 export { Pin } from "./pin";

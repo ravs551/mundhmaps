@@ -5,6 +5,7 @@ import type { ReactNode } from "react";
 
 import { pageMeta } from "@/lib/page-meta";
 import { project } from "@/lib/project";
+import { MapWorker } from "@/site/map-worker";
 import "@/styles/globals.css";
 
 const text = Overpass({ subsets: ["latin"], variable: "--overpass" });
@@ -35,6 +36,7 @@ export default function RootLayout({ children }: { children: ReactNode }) {
       suppressHydrationWarning
     >
       <body className="font-sans antialiased">
+        <MapWorker />
         <ThemeProvider attribute="class" disableTransitionOnChange>
           {children}
         </ThemeProvider>

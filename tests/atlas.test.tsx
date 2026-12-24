@@ -13,11 +13,12 @@ import {
   PathPin,
   Pin,
   Shapes,
+  setMapWorker,
   type LngLat,
 } from "@/components/ui/map";
 import { dotted } from "@/components/ui/map/dot-geometry";
 import { measurePath } from "@/components/ui/map/path-geometry";
-import { FakeMap, FakeMarker, FakePopup } from "./fake-maplibre";
+import { FakeMap, FakeMarker, FakePopup, setWorkerUrl } from "./fake-maplibre";
 
 vi.mock("maplibre-gl", async () => {
   const fake = await import("./fake-maplibre");
@@ -26,6 +27,7 @@ vi.mock("maplibre-gl", async () => {
     Marker: fake.FakeMarker,
     Popup: fake.FakePopup,
     getWorkerUrl: () => "worker.js",
+    setWorkerUrl: fake.setWorkerUrl,
   };
 });
 
@@ -134,6 +136,16 @@ test.each(everyLayer)("%s cleans up after itself", async (_, el) => {
   expect(map.sources.size).toBe(0);
   expect(map.layers).toEqual([]);
   expect(map.handlers.filter((entry) => entry.layer)).toEqual([]);
+});
+
+test("the worker can come from your own site", async () => {
+  await show(null);
+  expect(setWorkerUrl).not.toHaveBeenCalled();
+  cleanup();
+  FakeMap.instances = [];
+  setMapWorker("/worker.mjs");
+  await show(null);
+  expect(setWorkerUrl).toHaveBeenCalledExactlyOnceWith("/worker.mjs");
 });
 
 test("survives StrictMode's double mount", async () => {

@@ -21,6 +21,7 @@
 /public/r/
 /public/docs/
 /public/llms*.txt
+/public/maplibre-gl-worker.mjs
 
 # production
 /build

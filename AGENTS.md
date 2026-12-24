@@ -13,7 +13,7 @@ Map components for React, installed as source with the shadcn CLI, and the site 
 | `content/docs/` | The docs, in Markdown |
 | `src/site/` | The site's own parts: `chrome`, `docs`, `code`, `home` |
 | `src/app/` | Routes. Keep them thin |
-| `scripts/generate.ts` | Writes the registry, the Markdown docs, `llms.txt` and `skills/` |
+| `scripts/generate.ts` | Writes the registry, the Markdown docs, `llms.txt` and `skills/`, and copies the map worker |
 
 ## Commands
 

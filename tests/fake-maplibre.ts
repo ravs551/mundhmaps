@@ -1,5 +1,7 @@
 import { vi } from "vitest";
 
+export const setWorkerUrl = vi.fn();
+
 type Handler = (event?: unknown) => void;
 
 export class FakeSource {

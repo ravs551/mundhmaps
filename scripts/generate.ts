@@ -1,6 +1,7 @@
 /**
  * Writes everything that is made from the source: the registry files people
- * install, the docs as plain Markdown, and the agent skill.
+ * install, the docs as plain Markdown, and the agent skill. Also copies the
+ * map worker out of MapLibre, so the site serves its own.
  */
 import fs from "node:fs";
 import path from "node:path";
@@ -103,6 +104,12 @@ write("public/r/registry.json", {
     files: files.map(({ path, target, type }) => ({ path, target, type })),
   })),
 });
+
+const worker = "maplibre-gl-worker.mjs";
+fs.copyFileSync(
+  path.join(root, "node_modules/maplibre-gl/dist", worker),
+  path.join(root, "public", worker),
+);
 
 const docs = allDocs();
 for (const doc of docs) write(`public/docs/${doc.slug}.md`, toMarkdown(doc));
