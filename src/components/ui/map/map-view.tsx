@@ -61,6 +61,11 @@ export interface MapViewProps extends Omit<
   onCameraChange?: (camera: Camera) => void;
   /** Keep the loading dots on while your own data loads. */
   busy?: boolean;
+  /**
+   * Shown when the map can't start, for example in a browser without WebGL. A
+   * short message if you leave it out.
+   */
+  fallback?: ReactNode;
 }
 
 interface MapScope {
@@ -91,12 +96,14 @@ export function MapView({
   camera,
   onCameraChange,
   busy = false,
+  fallback = <NoMap />,
   ...options
 }: MapViewProps) {
   const frame = useRef<HTMLDivElement>(null);
   const [live, setLive] = useState<{ map: EngineMap; engine: Engine }>();
   // The style on the map: undefined before the first, null between two.
   const [drawn, setDrawn] = useState<string | null>();
+  const [failed, setFailed] = useState(false);
   const scheme = useScheme(fixedScheme);
   const style = pickStyle(basemap, globe)[scheme];
   const styleKey = typeof style === "string" ? style : JSON.stringify(style);
@@ -149,12 +156,11 @@ export function MapView({
       setLive({ map, engine });
     }
 
-    // Thrown while rendering, so an error boundary can show it.
+    // The page around the map keeps working, so this only goes to the console.
     start().catch((error) => {
       if (gone) return;
-      setLive(() => {
-        throw error;
-      });
+      console.warn("The map could not start.", error);
+      setFailed(true);
     });
 
     return () => {
@@ -162,6 +168,7 @@ export function MapView({
       map?.remove();
       setLive(undefined);
       setDrawn(undefined);
+      setFailed(false);
     };
   }, [latest]);
 
@@ -199,9 +206,18 @@ export function MapView({
 
   return (
     <div ref={frame} className={cn("relative size-full", className)}>
-      {(busy || drawn === undefined) && <LoadingDots />}
+      {failed ? fallback : (busy || drawn === undefined) && <LoadingDots />}
       {scope && <Scope value={scope}>{children}</Scope>}
     </div>
+  );
+}
+
+function NoMap() {
+  return (
+    <p className="bg-muted text-muted-foreground absolute inset-0 grid place-items-center p-6 text-center text-sm">
+      This browser can&apos;t draw the map. Try another one, or turn on hardware
+      acceleration.
+    </p>
   );
 }
 

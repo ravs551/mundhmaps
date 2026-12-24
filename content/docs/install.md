@@ -36,4 +36,4 @@ export function Office() {
 
 - **Nothing shows at all.** The box around the map has no height. Add a class such as `h-96`.
 - **Only the pins show.** Your site's security policy may block the map's worker or tiles. See [Hosting](/docs/hosting).
-- **An error about WebGL.** The browser can't draw 3D graphics. Put an error boundary around the map to show something else.
+- **A message that the browser can't draw the map.** It has no WebGL, or hardware acceleration is off. Pass `fallback` to `MapView` to show something else, such as your address.

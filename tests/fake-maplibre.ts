@@ -15,7 +15,8 @@ export class FakeSource {
 export class FakeMap {
   static instances: FakeMap[] = [];
   static basemapLayers: Record<string, unknown>[] = [];
-  painter = {};
+  static withoutWebGL = false;
+  painter = FakeMap.withoutWebGL ? undefined : {};
   canvas = document.createElement("canvas");
   sources = new Map<string, FakeSource>();
   layers: { id: string; paint?: Record<string, unknown> }[] = [];

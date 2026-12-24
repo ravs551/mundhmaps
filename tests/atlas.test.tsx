@@ -28,6 +28,7 @@ vi.mock("maplibre-gl", async () => {
     Popup: fake.FakePopup,
     getWorkerUrl: () => "worker.js",
     setWorkerUrl: fake.setWorkerUrl,
+    GPUInitializationError: Error,
   };
 });
 
@@ -41,6 +42,7 @@ beforeAll(() => {
 beforeEach(() => {
   FakeMap.instances = [];
   FakeMap.basemapLayers = [];
+  FakeMap.withoutWebGL = false;
   FakeMarker.instances = [];
   FakePopup.instances = [];
 });
@@ -146,6 +148,18 @@ test("the worker can come from your own site", async () => {
   setMapWorker("/worker.mjs");
   await show(null);
   expect(setWorkerUrl).toHaveBeenCalledExactlyOnceWith("/worker.mjs");
+});
+
+test("without WebGL it shows a message, and the page stays", async () => {
+  const warn = vi.spyOn(console, "warn").mockImplementation(() => {});
+  FakeMap.withoutWebGL = true;
+  const { rerender } = render(<MapView />);
+  await screen.findByText(/can't draw the map/);
+  expect(screen.queryByRole("status")).toBeNull();
+  rerender(<MapView fallback="12 Harbour Road" />);
+  expect(screen.getByText("12 Harbour Road")).toBeTruthy();
+  expect(warn).toHaveBeenCalledOnce();
+  warn.mockRestore();
 });
 
 test("survives StrictMode's double mount", async () => {

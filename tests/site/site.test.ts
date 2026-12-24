@@ -67,6 +67,23 @@ test.each(pages)("%s draws its map within the site's policy", async (path) => {
   await page.context().close();
 });
 
+test("the home page stays up in a browser without WebGL", async () => {
+  const plain = await chromium.launch({
+    executablePath: process.env.CHROMIUM_PATH,
+    args: ["--disable-gpu", "--disable-3d-apis"],
+  });
+  const page = await plain.newPage();
+  await page.goto(site.url);
+  await page.getByText("can't draw the map").waitFor();
+  expect(await page.getByRole("link", { name: "Read the docs" }).count()).toBe(
+    1,
+  );
+  await page.getByRole("link", { name: "See map pages" }).click();
+  await page.waitForURL("**/pages");
+  await page.getByRole("heading", { level: 1 }).waitFor();
+  await plain.close();
+});
+
 test("the policy stops a script that isn't the site's own", async () => {
   const { page } = await open("/support");
   await page.evaluate(() => {

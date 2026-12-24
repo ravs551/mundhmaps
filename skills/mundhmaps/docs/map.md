@@ -43,6 +43,7 @@ Add `globe` to show the world as a sphere. You can switch it at any time.
 | `camera` | `Partial<Camera>` |  | Drive the camera yourself, together with `onCameraChange`. |
 | `onCameraChange` | `(camera: Camera) => void` |  |  |
 | `busy` | `boolean` | `false` | Keep the loading dots on while your own data loads. |
+| `fallback` | `ReactNode` |  | Shown when the map can't start, for example in a browser without WebGL. A short message if you leave it out. |
 
 ## useMapView
 
