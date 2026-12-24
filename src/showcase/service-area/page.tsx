@@ -24,18 +24,21 @@ const zones = [
 
 const areas: GeoJSON.FeatureCollection = {
   type: "FeatureCollection",
-  features: zones.map(({ within, color }, index) => ({
-    type: "Feature",
-    properties: { color },
-    geometry: {
-      type: "Polygon",
-      coordinates: [
-        circle(base, within),
-        // A hole where the nearer zone is.
-        ...(index > 0 ? [circle(base, zones[index - 1].within)] : []),
-      ],
-    },
-  })),
+  features: zones
+    .map(({ within, color }, index) => ({
+      type: "Feature" as const,
+      properties: { color },
+      geometry: {
+        type: "Polygon" as const,
+        coordinates: [
+          circle(base, within),
+          // A hole where the nearer zone is.
+          ...(index > 0 ? [circle(base, zones[index - 1].within)] : []),
+        ],
+      },
+    }))
+    // Nearest last, so its outline is drawn over the edge of the next hole.
+    .reverse(),
 };
 
 /** Drop the pin on a customer to see if you go there, and for how much. */

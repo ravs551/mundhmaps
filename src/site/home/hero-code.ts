@@ -15,7 +15,7 @@ const parts = {
       card={town.note}
     />
   ))}`,
-  close: `  <MapTools corner="bottom-left" />
+  close: `  <MapTools corner="top-left" />
 </MapView>`,
 };
 

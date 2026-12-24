@@ -27,7 +27,7 @@ export default async function Home() {
           what="install command"
           className="bg-code mt-6 w-full border px-4 py-3 text-left font-mono text-[0.8125rem]"
         >
-          <span className="min-w-0 flex-1 break-words">
+          <span className="min-w-0 flex-1 wrap-anywhere">
             {addCommand("map")}
           </span>
         </CopyButton>

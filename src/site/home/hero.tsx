@@ -41,7 +41,7 @@ export function Hero({
   });
 
   return (
-    <section className="grid lg:h-[clamp(38rem,calc(100dvh-3.75rem),54rem)] lg:grid-cols-[27rem_minmax(0,1fr)]">
+    <section className="grid grid-cols-[minmax(0,1fr)] lg:h-[clamp(38rem,calc(100dvh-3.75rem),54rem)] lg:grid-cols-[27rem_minmax(0,1fr)]">
       <div className="flex flex-col justify-between gap-8 lg:border-r">
         <div className="px-5 pt-10 md:px-8 lg:pt-12">{children}</div>
         <div className="bg-code border-t max-lg:order-last">
@@ -57,7 +57,7 @@ export function Hero({
         </div>
       </div>
 
-      <div className="relative h-[28rem] max-lg:order-first lg:h-full">
+      <div className="relative max-lg:order-first lg:h-full">
         <MapView
           bounds={[
             [-124.02, 48.38],
@@ -68,6 +68,7 @@ export function Hero({
           }}
           minZoom={3}
           cooperativeGestures
+          className="h-[23rem] lg:h-full"
         >
           {on.includes("area") && (
             <Shapes
@@ -98,14 +99,14 @@ export function Hero({
                 }
               />
             ))}
-          <MapTools corner="bottom-left" />
+          <MapTools corner="top-left" />
         </MapView>
         <MapLegend
           title="Switch layers"
           items={layers}
           value={on}
           onValueChange={setOn}
-          className="absolute right-3 bottom-12 w-44 rounded-xl p-4 shadow-lg shadow-[#2f6f94]/15 dark:shadow-black/30"
+          className="p-4 max-lg:rounded-none max-lg:border-x-0 max-lg:px-5 max-lg:shadow-none lg:absolute lg:right-3 lg:bottom-12 lg:w-44 lg:rounded-xl lg:shadow-lg lg:shadow-[#2f6f94]/15 dark:lg:shadow-black/30"
         />
       </div>
     </section>

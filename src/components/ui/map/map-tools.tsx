@@ -28,8 +28,8 @@ export interface MapToolsProps {
 const corners = {
   "top-left": "top-3 left-3",
   "top-right": "top-3 right-3",
-  "bottom-left": "bottom-3 left-3",
-  // Clear of the attribution.
+  // Clear of the attribution, which spans the bottom of a narrow map.
+  "bottom-left": "bottom-11 left-3",
   "bottom-right": "right-3 bottom-11",
 };
 
