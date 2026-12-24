@@ -16,7 +16,8 @@
     "shots": "tsx scripts/shots.ts",
     "lint": "eslint",
     "typecheck": "tsc --noEmit",
-    "test": "vitest run"
+    "test": "vitest run",
+    "test:site": "vitest run --config vitest.site.config.mts"
   },
   "dependencies": {
     "class-variance-authority": "^0.7.1",

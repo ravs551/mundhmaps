@@ -27,6 +27,7 @@ npm run shots      # pictures of the map pages, from a served site
 npm run lint
 npm run typecheck
 npm test
+npm run test:site  # the built site in a real browser: `npm run build` first
 ```
 
 ## How the kit works
