@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
-import { Overpass, Overpass_Mono } from "next/font/google";
 import { ThemeProvider } from "next-themes";
+import localFont from "next/font/local";
 import type { ReactNode } from "react";
 
 import { pageMeta } from "@/lib/page-meta";
@@ -8,9 +8,14 @@ import { project } from "@/lib/project";
 import { MapWorker } from "@/site/map-worker";
 import "@/styles/globals.css";
 
-const text = Overpass({ subsets: ["latin"], variable: "--overpass" });
-const code = Overpass_Mono({
-  subsets: ["latin"],
+const text = localFont({
+  src: "../../node_modules/@fontsource-variable/overpass/files/overpass-latin-wght-normal.woff2",
+  weight: "100 900",
+  variable: "--overpass",
+});
+const code = localFont({
+  src: "../../node_modules/@fontsource-variable/overpass-mono/files/overpass-mono-latin-wght-normal.woff2",
+  weight: "300 700",
   variable: "--overpass-mono",
   preload: false,
 });
