@@ -10,7 +10,7 @@
   "repository": "github:ravs551/mundhmaps",
   "scripts": {
     "dev": "npm run generate && next dev",
-    "build": "npm run generate && next build",
+    "build": "npm run generate && next build && tsx scripts/csp.ts",
     "preview": "npx --yes serve@14 out",
     "generate": "tsx scripts/generate.ts",
     "shots": "tsx scripts/shots.ts",

@@ -14,6 +14,7 @@ Map components for React, installed as source with the shadcn CLI, and the site 
 | `src/site/` | The site's own parts: `chrome`, `docs`, `code`, `home` |
 | `src/app/` | Routes. Keep them thin |
 | `scripts/generate.ts` | Writes the registry, the Markdown docs, `llms.txt` and `skills/`, and copies the map worker |
+| `scripts/csp.ts` | After a build, allows each page only its own inline scripts |
 
 ## Commands
 
@@ -41,6 +42,7 @@ npm test
 - **A demo:** a file in `src/demos` and a line in its `index.ts`.
 - **A map page:** a folder in `src/showcase`, an entry in its `index.ts` and `view.tsx`, then `npm run shots`.
 - **A moved page:** a redirect in `public/_redirects`.
+- **Data from another site:** its address in `connect-src` in `public/_headers`, or the browser blocks it.
 
 ## Design
 

@@ -1,4 +1,7 @@
+# Scripts in the page need 'unsafe-inline' here. Each page then narrows it down
+# to its own scripts by hash: see scripts/csp.ts. Browsers apply both policies.
 /*
+  Content-Security-Policy: default-src 'none'; base-uri 'self'; connect-src 'self' https://tiles.openfreemap.org https://cdn.jsdelivr.net https://earthquake.usgs.gov https://maplibre.org; font-src 'self'; form-action 'self'; frame-ancestors 'self'; frame-src 'self'; img-src 'self' data: blob:; manifest-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; worker-src 'self' blob:
   Referrer-Policy: strict-origin-when-cross-origin
   X-Content-Type-Options: nosniff
   X-Frame-Options: SAMEORIGIN
