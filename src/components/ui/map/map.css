@@ -1,0 +1,25 @@
+/* MapLibre's own popup frame and fonts step aside for your theme. */
+.maplibregl-map {
+  font: inherit;
+}
+.maplibregl-popup-content {
+  padding: 0;
+  background: none;
+  box-shadow: none;
+}
+.maplibregl-popup-tip {
+  display: none;
+}
+.maplibregl-map .maplibregl-ctrl-attrib {
+  border: 1px solid var(--border);
+  border-radius: 0.5rem;
+  background-color: var(--background);
+  color: var(--muted-foreground);
+  font-size: 0.75rem;
+}
+.maplibregl-map .maplibregl-ctrl-attrib a {
+  color: inherit;
+}
+.dark .maplibregl-ctrl-attrib-button {
+  filter: invert(1);
+}
