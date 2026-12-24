@@ -8,6 +8,7 @@ import { cn } from "@/lib/utils";
 const sections = [
   { label: "Docs", href: "/docs" },
   { label: "Map pages", href: "/pages" },
+  { label: "About", href: "/about" },
   { label: "Support", href: "/support" },
 ];
 

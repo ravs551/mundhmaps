@@ -42,7 +42,6 @@ npm run test:site  # the built site in a real browser: `npm run build` first
 - **A docs page:** a file in `content/docs` that starts with a title and a one-line summary, and its name in `src/site/docs/library.ts`. A `demo` code block shows a file from `src/demos`; a `props` block shows a component's props.
 - **A demo:** a file in `src/demos` and a line in its `index.ts`.
 - **A map page:** a folder in `src/showcase`, an entry in its `index.ts` and `view.tsx`, then `npm run shots`.
-- **A moved page:** a redirect in `public/_redirects`.
 - **Data from another site:** its address in `connect-src` in `public/_headers`, or the browser blocks it.
 
 ## Design

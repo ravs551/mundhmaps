@@ -8,7 +8,7 @@
 
 Map components for React that live in your own code. Pins, paths, arcs, shapes, clusters and a dotted globe, styled by your [shadcn/ui](https://ui.shadcn.com) theme and drawn by [MapLibre GL](https://maplibre.org). No API key.
 
-**[Docs](https://mundhmaps.pages.dev/docs)** | **[Map pages](https://mundhmaps.pages.dev/pages)** | **[Support the project](https://mundhmaps.pages.dev/support)**
+**[Docs](https://mundhmaps.pages.dev/docs)** | **[Map pages](https://mundhmaps.pages.dev/pages)** | **[About](https://mundhmaps.pages.dev/about)** | **[Support the project](https://mundhmaps.pages.dev/support)**
 
 ## Add it
 
@@ -27,6 +27,10 @@ import { MapView, Pin } from "@/components/ui/map";
 ```
 
 You need React 19, Tailwind CSS and shadcn/ui.
+
+## Why it exists
+
+[Shaxx Digital](https://shaxx.ca) builds websites and software for businesses that go to their customers: cleaners, detailers, septic crews. Those sites have to answer two questions first. Do you come out here, and what does it cost? This kit is made for that, so its first map pages are a service area with travel fees and a crew's day in driving order, both in Abbotsford.
 
 ## What's inside
 

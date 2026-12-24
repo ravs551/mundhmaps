@@ -10,6 +10,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
   return [
     "",
     "/pages",
+    "/about",
     "/support",
     ...allDocs().map(({ href }) => href),
     ...showcase.map(({ slug }) => `/pages/${slug}`),

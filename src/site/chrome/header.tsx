@@ -13,6 +13,7 @@ export function Header() {
       links: [
         { label: "Home", href: "/" },
         { label: "Map pages", href: "/pages" },
+        { label: "About", href: "/about" },
         { label: "Support", href: "/support" },
         { label: "GitHub", href: project.repoUrl },
       ],
